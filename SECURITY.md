@@ -18,4 +18,4 @@ Every export removes inherited metadata and non-video streams. Nevertheless, tre
 
 ## Automated checks
 
-Release builds and GitHub Actions enforce dependency consistency and security-version policy, vulnerability auditing, Bandit, Ruff formatting and linting, strict mypy, PSScriptAnalyzer, Zizmor, CodeQL for Python and browser JavaScript, dependency review, the automated test suite, and a clean Windows package build. Scheduled workflows repeat the advisory and static-analysis checks weekly so newly published findings are surfaced even when the source has not changed.
+CodeQL scans Python and browser JavaScript on pull requests to `main`. Dependabot checks Python packages and GitHub Actions weekly. Tagged releases run `security-check.ps1` and the test suite before building the Windows executable. The script checks dependency consistency, minimum versions, known vulnerabilities, Python security patterns, formatting, linting, types, and workflow security.
