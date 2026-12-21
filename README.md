@@ -1,6 +1,5 @@
 # GIFmakerAthome
 
-[![Quality gates](https://github.com/TL0024/gif-maker-athome/actions/workflows/security.yml/badge.svg)](https://github.com/TL0024/gif-maker-athome/actions/workflows/security.yml)
 [![CodeQL](https://github.com/TL0024/gif-maker-athome/actions/workflows/codeql.yml/badge.svg)](https://github.com/TL0024/gif-maker-athome/actions/workflows/codeql.yml)
 [![Latest release](https://img.shields.io/github/v/release/TL0024/gif-maker-athome)](https://github.com/TL0024/gif-maker-athome/releases/latest)
 
@@ -119,7 +118,7 @@ Only import and edit media that you own or are authorized to use. Examples inclu
 
 URL compatibility does not grant permission to access, copy, modify, or redistribute media. You are responsible for following applicable laws, copyright requirements, licenses, and the terms of the source providing the media. GIFmakerAthome is not affiliated with or endorsed by any media platform.
 
-## Development and quality gates
+## Development and local checks
 
 Install the development dependencies and run the complete automated suite:
 
@@ -136,10 +135,10 @@ Run the security checks with:
 .\security-check.ps1
 ```
 
-The command is the same quality gate used by release builds and CI. It must complete without findings or ignored failures and runs:
+Release builds run the same script. It checks the following items.
 
 - `pip check` for an internally consistent installed dependency set.
-- The project dependency policy, including the Pillow 12.3 minimum.
+- The project dependency policy, including the Pillow 13.0 minimum.
 - `pip-audit --strict` against published Python vulnerability advisories.
 - Bandit across the application and maintenance scripts.
 - Python bytecode compilation to reject syntax errors.
@@ -147,9 +146,9 @@ The command is the same quality gate used by release builds and CI. It must comp
 - Strict mypy analysis of the application and scripts.
 - Zizmor's pedantic GitHub Actions audit.
 
-GitHub Actions separates those checks into independently enforceable jobs and adds PSScriptAnalyzer, pull-request dependency review, pull-request CodeQL analysis for Python and JavaScript, tests on Python 3.11, 3.13, and 3.14, and a clean PyInstaller build. Third-party actions are pinned to immutable commits, ordinary workflows have read-only repository access, checkout credentials are not persisted, and every job has a time limit. Dependabot proposes grouped Python and Actions updates each week.
+Pull requests to `main` require CodeQL analysis for Python and JavaScript. Dependabot checks Python packages and GitHub Actions weekly.
 
-The `main` branch requires pull requests and successful quality checks. See [CHANGELOG.md](CHANGELOG.md) for release notes, [CONTRIBUTING.md](CONTRIBUTING.md) for the contributor workflow, [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for system design, [docs/CI.md](docs/CI.md) for every automated gate, [docs/RELEASING.md](docs/RELEASING.md) for the release process, [docs/THIRD_PARTY.md](docs/THIRD_PARTY.md) for dependency credits, and [SECURITY.md](SECURITY.md) for vulnerability reporting.
+See [CHANGELOG.md](CHANGELOG.md) for release notes, [CONTRIBUTING.md](CONTRIBUTING.md) for the contributor workflow, [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for system design, [docs/CI.md](docs/CI.md) for GitHub workflows, [docs/RELEASING.md](docs/RELEASING.md) for the release process, [docs/THIRD_PARTY.md](docs/THIRD_PARTY.md) for dependency credits, and [SECURITY.md](SECURITY.md) for vulnerability reporting.
 
 The optional live media-URL smoke test is separate because it uses the network. Supply a URL that you are authorized to retrieve:
 
@@ -177,7 +176,7 @@ The script installs the development tools into `.venv`, runs the security checks
 - `scripts/` contains the optional live link-import smoke test.
 - `docs/` explains the architecture, CI policy, and release process.
 - `CHANGELOG.md` records user-visible changes for each release.
-- `pyproject.toml`, `security-check.ps1`, and `.github/workflows/security.yml` define and enforce the quality gates.
+- `pyproject.toml` and `security-check.ps1` configure local and release checks.
 - `packaging/` and `GIFmakerAthome.spec` contain Windows release metadata.
 
 ## License and media rights
